@@ -264,7 +264,8 @@ public class Manutentionnaire : MonoBehaviour
     {
         if (cartonEnMain == null || depotFait)
             return;
-
+        Debug.Log($"{name} : dépôt sur {tache.Emplacement.name}, " +
+          $"distance {Vector3.Distance(transform.position, tache.Emplacement.position):F1} m");
         cartonEnMain.SetParent(tache.Emplacement, true);
 
         StartCoroutine(Caler(cartonEnMain));

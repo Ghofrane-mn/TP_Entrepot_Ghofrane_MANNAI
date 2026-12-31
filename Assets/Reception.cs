@@ -24,6 +24,8 @@ public class Reception : MonoBehaviour
     [Header("Cartons et emplacements")]
     [SerializeField] List<Transform> cartons;
     [SerializeField] List<Transform> emplacements;
+    [SerializeField] Animator porte;            // TP2 (modification) : porte du quai
+    [SerializeField] float dureeOuverture = 2f; // s : durée du clip d'ouverture
 
     public static Reception Instance { get; private set; }
 
@@ -59,6 +61,11 @@ public class Reception : MonoBehaviour
     IEnumerator FaireArriver()
     {
         enRoute = true;
+        if (porte != null)
+        {
+            porte.SetTrigger("Ouvrir");
+            yield return new WaitForSeconds(dureeOuverture);
+        }
 
         // Déplacer le camion vers le quai
         while ((camion.position - pointQuai.position)

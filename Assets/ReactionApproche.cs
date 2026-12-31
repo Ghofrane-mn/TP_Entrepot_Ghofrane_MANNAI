@@ -1,8 +1,6 @@
 using TMPro;
-using Unity.Burst.Intrinsics;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
-using UnityEngine.Rendering;
 // TP1 : à l'approche du visiteur, l'opérateur interrompt son activité, se tourne vers lui,
 // le regarde et lui parle. À placer sur la racine de l'opérateur, avec son Animator.
 public class ReactionApproche : MonoBehaviour
@@ -23,6 +21,7 @@ public class ReactionApproche : MonoBehaviour
     Quaternion orientationPoste;
     float entreeZone = -1f; // instant d'entrée dans la zone ; -1 : visiteurdehors
     bool engage;
+    public bool Engage => engage; // TP3 (modification) : lu par CohabitationPNJ
     void OnEnable()
     {
         orientationPoste = transform.rotation; // orientation reprise quand le visiteur s'en va
